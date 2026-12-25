@@ -8,6 +8,23 @@ const games = [
 
 const numberFormat = new Intl.NumberFormat("en-US");
 const statsStatus = document.querySelector("#stats-status");
+const loadingScreen = document.querySelector("#site-loader");
+
+if (loadingScreen) {
+  let loadingFinished = false;
+  const finishLoading = () => {
+    if (loadingFinished) return;
+    loadingFinished = true;
+    loadingScreen.classList.add("is-hidden");
+    loadingScreen.setAttribute("aria-hidden", "true");
+  };
+  window.setTimeout(finishLoading, 2500);
+  if (document.readyState === "complete") {
+    window.setTimeout(finishLoading, 450);
+  } else {
+    window.addEventListener("load", () => window.setTimeout(finishLoading, 450), { once: true });
+  }
+}
 
 function setStatsStatus(message) {
   if (statsStatus) statsStatus.textContent = message;
@@ -102,7 +119,7 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
         currentObserver.unobserve(entry.target);
       }
     }
-  }, { threshold: 0.12 });
+  }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
   revealItems.forEach((item) => observer.observe(item));
 }
 
