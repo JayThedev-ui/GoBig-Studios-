@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/roblox/games",
+      "destination": "https://games.roblox.com/v1/games"
+    },
+    {
+      "source": "/api/roblox/thumbnails",
+      "destination": "https://thumbnails.roblox.com/v1/places/gameicons"
+    }
+  ]
+}

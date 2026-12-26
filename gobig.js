@@ -42,6 +42,8 @@ async function fetchJson(url) {
 }
 
 async function loadGameStats() {
+  if (loadGameStats.isRunning) return;
+  loadGameStats.isRunning = true;
   const universeIds = games.map((game) => game.universeId).join(",");
   try {
     const result = await fetchJson(`/api/roblox/games?universeIds=${universeIds}`);
@@ -65,6 +67,8 @@ async function loadGameStats() {
   } catch (error) {
     console.warn("Unable to load live Roblox game stats.", error);
     setStatsStatus("Live stats are temporarily unavailable. The game links still work.");
+  } finally {
+    loadGameStats.isRunning = false;
   }
 }
 
@@ -125,12 +129,38 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 
 const contactForm = document.querySelector("#contact-form");
 if (contactForm) {
-  contactForm.addEventListener("submit", () => {
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
     const status = document.querySelector("#form-status");
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    const formData = new FormData(contactForm);
     if (status) status.textContent = "Sending your message…";
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      const response = await fetch(contactForm.action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(formData.entries()))
+      });
+      if (!response.ok) throw new Error(`Contact form returned HTTP ${response.status}.`);
+      contactForm.reset();
+      if (status) status.textContent = "Message sent. The GoBig team will be in touch.";
+    } catch (error) {
+      console.error("Unable to send the contact form.", error);
+      if (status) status.textContent = "Your message could not be sent. Please email Sungsback01@gmail.com.";
+    } finally {
+      if (submitButton) submitButton.disabled = false;
+    }
   });
 }
 
 setStatsStatus("Loading live stats from Roblox…");
 void loadGameStats();
 void loadGameIcons();
+window.setInterval(() => {
+  if (!document.hidden) void loadGameStats();
+}, 30_000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) void loadGameStats();
+});

@@ -397,6 +397,21 @@ svg { display: block; }
 .person-card:hover { transform: translateY(-5px); border-color: var(--blue); box-shadow: 5px 5px 0 var(--red); }
 .person-links a { border-bottom-color: rgba(255,211,35,.6); }
 .person-links a:hover, .email-link { color: var(--blue); }
+.discord-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  transition: transform .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.discord-link span { color: var(--blue); }
+.discord-link:hover, .discord-link:focus-visible { transform: translate(-2px,-2px); border-color: var(--blue); color: var(--blue); box-shadow: 4px 4px 0 var(--red); }
 .field input:focus, .field textarea:focus { border-color: var(--blue); box-shadow: 3px 3px 0 var(--red); }
 .form-button { background: var(--blue); color: #14110a; }
 .footer-top:hover { color: var(--blue); }
